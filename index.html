@@ -1,604 +1,225 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Matúš Krivánik — Systems & Hardware Developer</title>
-  <meta name="description" content="Portfolio of Matúš Krivánik – low-level programming, RTL design, MNPK-01 (a custom 16-bit microcontroller) and baremetal.nvim." />
-  <meta property="og:title" content="Matúš Krivánik — Systems & Hardware Developer" />
-  <meta property="og:description" content="Low-level programming, RTL design, MNPK-01 (a custom 16-bit microcontroller) and baremetal.nvim." />
-  <meta property="og:type" content="website" />
-  <script>
-    // jazyk: uložená voľba, inak podľa prehliadača (sk/cs -> SK, ostatné -> EN)
-    (function () {
-      var lang = null;
-      try { lang = localStorage.getItem("lang"); } catch (e) {}
-      if (lang !== "sk" && lang !== "en") {
-        lang = /^(sk|cs)/i.test(navigator.language || "") ? "sk" : "en";
-      }
-      document.documentElement.setAttribute("data-lang", lang);
-      document.documentElement.lang = lang;
-      document.documentElement.classList.add("js");
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=1.6" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matúš Krivánik — I design CPUs from scratch</title>
+<meta name="description" content="Matúš Krivánik, 17, high-school student from Slovakia. Designs CPUs from scratch: MNPK-01, a 16-bit SoC in SystemVerilog running on an FPGA.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://krivanikm.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matúš Krivánik">
+<meta property="og:title" content="Matúš Krivánik — I design CPUs from scratch">
+<meta property="og:description" content="MNPK-01: a 16-bit CPU/SoC written in SystemVerilog, verified in Verilator and running on a Tang Nano 9K FPGA.">
+<meta property="og:url" content="https://krivanikm.github.io/">
+<meta property="og:image" content="https://krivanikm.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://krivanikm.github.io/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=2.0">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>matus<span class="mute">.krivanik</span></a>
+  <nav aria-label="Sections">
+    <a href="#mnpk01">MNPK-01</a>
+    <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <header class="nav">
-    <a class="brand" href="#top">
-      <span class="dot"></span>
-      <span>matus<span class="mute">.krivanik</span></span>
-    </a>
-    <nav>
-      <a href="#o-mne">about_me</a>
-      <a href="#projekty">projects</a>
-      <a href="#tech-stack">tech_stack</a>
-      <a href="#kontakt">contact</a>
-    </nav>
-    <div class="meta">
-      <span class="status"><span class="pulse"></span> mk_core · stable_node</span>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow mono">// student · Námestovo, Orava, Slovakia</p>
+      <h1>Matúš Krivánik<span class="h1-sub">I design CPUs from scratch.</span></h1>
+      <p class="lead">I'm 17. I build computers from the logic gates up: instruction set, control unit, RTL, verification, and then running it on real silicon-adjacent hardware, an FPGA.</p>
+      <div class="cta">
+        <a class="btn primary" href="#mnpk01">See MNPK-01</a>
+        <a class="btn" href="https://github.com/krivanikm" rel="me">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/krivanikm" rel="me">LinkedIn</a>
+      </div>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set="sk">SK</button>
-      <button type="button" data-set="en">EN</button>
+    <figure class="chip-wrap">
+      <svg class="chip" viewBox="0 0 560 420" role="img" aria-label="Floorplan of the MNPK-01 chip with blocks ALU, CU, REGS, RAM, PC and UART">
+        <defs>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#1c2430"/></pattern>
+        </defs>
+        <g class="pins" stroke="#2a3646" stroke-width="3" stroke-linecap="round">
+          <path d="M80 28v22M110 28v22M140 28v22M170 28v22M200 28v22M230 28v22M260 28v22M290 28v22M320 28v22M350 28v22M380 28v22M410 28v22M440 28v22M470 28v22"/>
+          <path d="M80 370v22M110 370v22M140 370v22M170 370v22M200 370v22M230 370v22M260 370v22M290 370v22M320 370v22M350 370v22M380 370v22M410 370v22M440 370v22M470 370v22"/>
+          <path d="M18 80h22M18 115h22M18 150h22M18 185h22M18 220h22M18 255h22M18 290h22M18 325h22"/>
+          <path d="M520 80h22M520 115h22M520 150h22M520 185h22M520 220h22M520 255h22M520 290h22M520 325h22"/>
+        </g>
+        <rect x="40" y="50" width="480" height="320" rx="10" fill="#0a0e14" stroke="#2a3646" stroke-width="2"/>
+        <rect x="40" y="50" width="480" height="320" rx="10" fill="url(#dots)"/>
+        <g class="traces" fill="none" stroke="#243142" stroke-width="2">
+          <path d="M200 120H250M200 120V210M310 120H360M280 205V240M250 285H360M410 215V250M170 285H140"/>
+        </g>
+        <g class="traces live" fill="none" stroke="#7ee0a8" stroke-width="2" stroke-dasharray="4 10">
+          <path d="M200 120H250"/><path d="M310 120H360"/><path d="M280 205V240"/><path d="M250 285H360"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" text-anchor="middle">
+          <g><rect x="70" y="80" width="130" height="80" rx="6" fill="#7ee0a822" stroke="#7ee0a8" stroke-width="2"/><text x="135" y="126" fill="#7ee0a8">PC</text></g>
+          <g><rect x="250" y="80" width="60" height="80" rx="6" fill="#d2a8ff22" stroke="#d2a8ff" stroke-width="2"/><text x="280" y="126" fill="#d2a8ff">CU</text></g>
+          <g><rect x="360" y="80" width="130" height="125" rx="6" fill="#79b8ff22" stroke="#79b8ff" stroke-width="2"/><text x="425" y="148" fill="#79b8ff">ALU</text></g>
+          <g><rect x="70" y="200" width="180" height="85" rx="6" fill="#e3b34122" stroke="#e3b341" stroke-width="2"/><text x="160" y="248" fill="#e3b341">REGS 16×16</text></g>
+          <g><rect x="250" y="240" width="110" height="90" rx="6" fill="#56d4dd22" stroke="#56d4dd" stroke-width="2"/><text x="305" y="290" fill="#56d4dd">RAM 4K</text></g>
+          <g><rect x="380" y="250" width="110" height="80" rx="6" fill="#ffffff10" stroke="#8b98a9" stroke-width="2"/><text x="435" y="296" fill="#c3ccd8">UART</text></g>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5d6b7e"><text x="70" y="350">MNPK-01 · 16-bit · SystemVerilog</text></g>
+      </svg>
+      <svg class="wave" viewBox="0 0 560 60" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke-width="2" stroke-linejoin="round">
+          <path class="clk" d="M0 45H20V15H40V45H60V15H80V45H100V15H120V45H140V15H160V45H180V15H200V45H220V15H240V45H260V15H280V45H300V15H320V45H340V15H360V45H380V15H400V45H420V15H440V45H460V15H480V45H500V15H520V45H540V15H560V45H580V15H600V45H620V15H640" stroke="#7ee0a8"/>
+        </g>
+      </svg>
+      <figcaption class="mono">clk · 1 cycle = 1 FSM step</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="mnpk01" class="section">
+  <div class="wrap">
+    <p class="eyebrow mono">// flagship · started Jan 2026</p>
+    <h2>MNPK-01</h2>
+    <p class="lead">A 16-bit CPU/SoC that I designed and wrote in SystemVerilog myself, from the instruction set to the UART bootloader. It is my entry for SOČ, the Slovak national student research competition.</p>
+    <div class="grid two">
+      <article class="card accent-green">
+        <h3>Architecture</h3>
+        <ul>
+          <li>Custom 16-bit ISA: MVI, MOV, ALU, JMP + conditional jumps, LOAD, STORE, HLT</li>
+          <li>ALU operation selected by a code held in R1, executed by one <code>ALU Ra, Rb, Rd</code></li>
+          <li>Multi-cycle control unit as an FSM driving every block directly</li>
+          <li>16 × 16-bit register file, 4K-word data RAM</li>
+          <li>Memory-mapped I/O: ports for LEDs and switches</li>
+          <li>UART TX/RX at 115200 baud</li>
+        </ul>
+      </article>
+      <article class="card accent-blue">
+        <h3>Verification</h3>
+        <ul>
+          <li>Verilator C++ testbench with an automated suite of 28 system tests</li>
+          <li>~40 million edge-case and random ALU checks</li>
+          <li>Tests run against both combinational and BRAM-like synchronous memory</li>
+        </ul>
+        <h3>Toolchain</h3>
+        <ul>
+          <li>Serial bootloader: sync header, length, XOR checksum, Python upload tool</li>
+          <li>Runs on a Tang Nano 9K with an open-source flow: Yosys, nextpnr, openFPGALoader</li>
+          <li>Runs demo programs on real hardware</li>
+        </ul>
+      </article>
     </div>
-  </header>
+    <div class="status">
+      <span class="pill done">done</span> ISA · ALU · control unit · register file · RAM · UART · bootloader · FPGA
+      <br><span class="pill wip">in progress</span> two-pass assembler in C++ · KiCad carrier PCB
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="/mnpk01-soc/">Documentation</a>
+      <a class="btn" href="https://github.com/krivanikm/mnpk01-soc">Source on GitHub</a>
+    </div>
+  </div>
+</section>
 
-  <main id="top">
-
-    <!-- ============ HERO ============ -->
-    <section id="o-mne" class="hero">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <div class="kicker">
-            <span>§ 00 — identity_dump</span>
-            <span class="line"></span>
-          </div>
-
-          <h1>
-            Matúš Krivánik<br>
-            <em>Systems &amp; Hardware</em><br>
-            <span lang="sk">Developer.</span><span lang="en">Developer.</span>
-          </h1>
-
-          <p class="lede" lang="sk">
-            Som študent 3. ročníka strednej školy a špecializujem sa na <strong>nízkoúrovňové programovanie, serverové technológie</strong> a hardvérový vývoj.
-            Aktuálne navrhujem vlastný 16-bitový mikrokontrolér <strong>MNPK-01</strong> – od inštrukčnej sady cez RTL až po plošný spoj –
-            a vyvíjam ho v mojom vlastnom Neovim configu <strong>baremetal.nvim</strong>.
-          </p>
-          <p class="lede" lang="en">
-            I am a third-year high school student focusing on <strong>low-level programming, server technologies</strong> and hardware development.
-            Right now I am designing my own 16-bit microcontroller, <strong>MNPK-01</strong> – from the instruction set through RTL to a PCB –
-            and building it in my own Neovim config, <strong>baremetal.nvim</strong>.
-          </p>
-
-          <div class="cta">
-            <a class="btn" href="#projekty"><span lang="sk">pozri MNPK-01 ↓</span><span lang="en">see MNPK-01 ↓</span></a>
-            <a class="btn ghost" href="https://github.com/krivanikm" target="_blank" rel="noopener">github →</a>
-          </div>
-        </div>
-
-        <!-- animovaný čip -->
-        <div class="chip-wrap" aria-hidden="true">
-          <svg class="chip" viewBox="0 0 400 400">
-            <defs>
-              <pattern id="dieGrid" width="8" height="8" patternUnits="userSpaceOnUse">
-                <path d="M8 0H0V8" fill="none" stroke="#1b1d19" stroke-width="1" />
-              </pattern>
-              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#b4ff39" stop-opacity=".18" />
-                <stop offset="1" stop-color="#b4ff39" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-
-            <circle cx="200" cy="200" r="190" fill="url(#glow)" />
-
-            <!-- spoje od pinov -->
-            <g class="traces">
-              <path d="M140 92V60H60V20" /><path d="M170 92V40H120V8" /><path d="M230 92V40H280V8" /><path d="M260 92V60H340V20" />
-              <path d="M140 308V340H60V380" /><path d="M170 308V360H120V392" /><path d="M230 308V360H280V392" /><path d="M260 308V340H340V380" />
-              <path d="M92 140H60V60H20" /><path d="M92 260H60V340H20" /><path d="M308 140H340V60H380" /><path d="M308 260H340V340H380" />
-              <path d="M92 200H8" /><path d="M308 200H392" /><path d="M200 92V8" /><path d="M200 308V392" />
-            </g>
-            <g class="pulses">
-              <path d="M140 92V60H60V20" /><path d="M230 92V40H280V8" /><path d="M260 308V340H340V380" />
-              <path d="M92 260H60V340H20" /><path d="M308 140H340V60H380" /><path d="M200 308V392" /><path d="M92 200H8" />
-            </g>
-
-            <!-- piny -->
-            <g class="pins">
-              <rect x="134" y="84" width="12" height="10" /><rect x="164" y="84" width="12" height="10" /><rect x="194" y="84" width="12" height="10" /><rect x="224" y="84" width="12" height="10" /><rect x="254" y="84" width="12" height="10" />
-              <rect x="134" y="306" width="12" height="10" /><rect x="164" y="306" width="12" height="10" /><rect x="194" y="306" width="12" height="10" /><rect x="224" y="306" width="12" height="10" /><rect x="254" y="306" width="12" height="10" />
-              <rect x="84" y="134" width="10" height="12" /><rect x="84" y="164" width="10" height="12" /><rect x="84" y="194" width="10" height="12" /><rect x="84" y="224" width="10" height="12" /><rect x="84" y="254" width="10" height="12" />
-              <rect x="306" y="134" width="10" height="12" /><rect x="306" y="164" width="10" height="12" /><rect x="306" y="194" width="10" height="12" /><rect x="306" y="224" width="10" height="12" /><rect x="306" y="254" width="10" height="12" />
-            </g>
-
-            <!-- puzdro a čip -->
-            <rect class="pkg" x="94" y="94" width="212" height="212" rx="10" />
-            <circle cx="112" cy="112" r="4" fill="#2b2e27" />
-            <rect x="118" y="118" width="164" height="164" rx="4" fill="url(#dieGrid)" stroke="#2b2e27" />
-
-            <!-- bloky vo vnútri; svietia postupne ako fázy inštrukcie -->
-            <g class="blocks">
-              <rect class="b b1" x="128" y="128" width="66" height="40" rx="3" /><text x="161" y="152">PC</text>
-              <rect class="b b2" x="206" y="128" width="66" height="40" rx="3" /><text x="239" y="152">CU</text>
-              <rect class="b b3" x="128" y="178" width="66" height="94" rx="3" /><text x="161" y="222">REG</text><text class="s" x="161" y="236">16×16</text>
-              <rect class="b b4" x="206" y="178" width="66" height="54" rx="3" /><text x="239" y="209">ALU</text>
-              <rect class="b b5" x="206" y="242" width="66" height="30" rx="3" /><text class="s" x="239" y="261">Z C N</text>
-            </g>
-          </svg>
-          <div class="chip-label">
-            <b>MNPK-01</b>
-            <span>16-bit · SystemVerilog</span>
-            <span class="phase"><span class="ph p1">FETCH</span><span class="ph p2">DECODE</span><span class="ph p3">EXECUTE</span></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROJEKTY ============ -->
-    <section id="projekty" class="section">
-      <div class="kicker reveal">
-        <span>§ 01 — repository_files</span>
-        <span class="line"></span>
-        <span>development_targets</span>
-      </div>
-      <h2 class="reveal"><span lang="sk">Vybrané projekty</span><span lang="en">Selected Projects</span></h2>
-
-      <article class="feature reveal">
-        <div class="feature-head">
-          <h3>MNPK-01 <span class="mute">/ <span lang="sk">16-bitový mikrokontrolér</span><span lang="en">16-bit microcontroller</span></span></h3>
-          <span class="badge"><span class="pulse"></span>active_dev · SOČ</span>
-        </div>
-
-        <p class="lede wide" lang="sk">
-          Vlastný 16-bitový mikrokontrolér navrhnutý od logických hradiel až po fyzický plošný spoj.
-          Obsahuje vlastnú inštrukčnú sadu, procesor v SystemVerilogu overovaný simuláciou vo Verilatore,
-          nasadenie na FPGA a vlastnú dosku. Projekt robím ako stredoškolskú odbornú činnosť (SOČ).
-        </p>
-        <p class="lede wide" lang="sk">
-          Procesor už <strong>beží na reálnom FPGA</strong> (Tang Nano 9K) a cez I/O mapované do pamäte ovláda LED, číta spínače a komunikuje s počítačom cez UART (vysielač aj prijímač, na doske beží echo program).
-          Ako skúšku som na ňom spustil výpočet π na 1950 číslic a Mandelbrotovu množinu (tieto dva programy som vytvoril s pomocou AI asistenta Claude).
-        </p>
-        <p class="lede wide" lang="en">
-          A custom 16-bit microcontroller designed from logic gates up to a physical printed circuit board.
-          It covers a custom instruction set, a CPU written in SystemVerilog and verified in Verilator,
-          FPGA deployment and a custom board. I am building it as my high-school research project (SOČ).
-        </p>
-        <p class="lede wide" lang="en">
-          The CPU now <strong>runs on a real FPGA</strong> (Tang Nano 9K) and drives LEDs, reads switches and talks to a computer over UART (transmitter and receiver, an echo program runs on the board) through memory-mapped I/O.
-          As a test I ran 1950 digits of π and a Mandelbrot zoom on it (these two programs were made with the help of the AI assistant Claude).
-        </p>
-
-        <!-- čísla -->
-        <div class="stats">
-          <div><b>16<small>bit</small></b><span lang="sk">dátová cesta</span><span lang="en">data path</span></div>
-          <div><b>16<small>×16</small></b><span lang="sk">registrov</span><span lang="en">registers</span></div>
-          <div><b>14</b><span lang="sk">ALU operácií</span><span lang="en">ALU operations</span></div>
-          <div><b>28<small>/28</small></b><span lang="sk">testov systému</span><span lang="en">system tests pass</span></div>
-          <div><b>39.7<small>M</small></b><span lang="sk">kontrol ALU</span><span lang="en">ALU checks</span></div>
-          <div><b>~14<small>%</small></b><span lang="sk">LUT na Tang Nano 9K</span><span lang="en">LUTs on Tang Nano 9K</span></div>
-        </div>
-
-        <!-- interaktívna architektúra -->
-        <div class="arch">
-          <div class="arch-head">
-            <span class="mono mute">// architecture.svg</span>
-            <span class="mono mute" lang="sk">prejdi myšou na blok</span><span class="mono mute" lang="en">hover a block</span>
-          </div>
-          <svg class="arch-svg" viewBox="0 0 760 300" role="img" aria-label="MNPK-01 block diagram">
-            <defs>
-              <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0L10 5L0 10z" fill="#5a5d54" />
-              </marker>
-              <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0L10 5L0 10z" fill="#b4ff39" />
-              </marker>
-            </defs>
-
-            <g class="wires">
-              <path d="M100 196V100" marker-end="url(#ar)" /><text x="108" y="152">addr · 16b</text>
-              <path d="M180 62H254" marker-end="url(#ar)" /><text x="186" y="54">instr · 16b</text>
-              <path d="M350 94V190" marker-end="url(#ar)" /><text x="358" y="146">control</text>
-              <path d="M260 82H222V228H186" marker-end="url(#ar)" /><text x="196" y="246">jump</text>
-              <path d="M440 214H490V160H534" marker-end="url(#ar)" /><text x="452" y="206">Ra, Rb</text>
-              <path d="M720 145H742V282H350V266" marker-end="url(#ar)" /><text x="560" y="276">result → Rd</text>
-              <path d="M630 113V62H446" marker-end="url(#ar)" /><text x="470" y="78">flags Z C N</text>
-              <path d="M440 40H554" marker-start="url(#ar)" marker-end="url(#ar)" /><text x="458" y="32">LOAD / STORE</text>
-              <path class="acc" d="M440 244H630V183" marker-end="url(#arA)" /><text class="acc" x="470" y="236">R1[3:0] → op</text>
-            </g>
-
-            <g class="blk" data-k="bram" tabindex="0"><rect x="20" y="30" width="160" height="64" rx="6" /><text x="100" y="58">BRAM</text><text class="s" x="100" y="76">program</text></g>
-            <g class="blk" data-k="pc" tabindex="0"><rect x="20" y="196" width="160" height="64" rx="6" /><text x="100" y="224">PC</text><text class="s" x="100" y="242">16-bit</text></g>
-            <g class="blk" data-k="cu" tabindex="0"><rect x="260" y="30" width="180" height="64" rx="6" /><text x="350" y="58">CONTROL UNIT</text><text class="s" x="350" y="76">FSM · JMP</text></g>
-            <g class="blk" data-k="rf" tabindex="0"><rect x="260" y="196" width="180" height="64" rx="6" /><text x="350" y="224">REGISTER FILE</text><text class="s" x="350" y="242">R0 – R15 · 16-bit</text></g>
-            <g class="blk" data-k="ram" tabindex="0"><rect x="560" y="14" width="160" height="42" rx="6" /><text x="640" y="33">DATA RAM</text><text class="s" x="640" y="48">4K × 16-bit</text></g>
-            <g class="blk" data-k="alu" tabindex="0"><rect x="540" y="113" width="180" height="64" rx="6" /><text x="630" y="141">ALU</text><text class="s" x="630" y="159">16-bit · 14 ops</text></g>
-          </svg>
-          <div class="arch-info" aria-live="polite">
-            <div data-i="default"><span lang="sk">Control unit riadi všetky bloky priamo – bez samostatnej zbernicovej jednotky. Vyber blok a uvidíš, čo robí.</span><span lang="en">The control unit drives every block directly – no separate bus unit. Pick a block to see what it does.</span></div>
-            <div data-i="bram" hidden><b>BRAM</b> — <span lang="sk">pamäť programu vo FPGA. Synchrónna: dáta prídu až takt po adrese, preto má CU pravidlo časovania (každá inštrukcia ≥ 3 takty).</span><span lang="en">program memory inside the FPGA. Synchronous: data arrive one cycle after the address, so the CU follows a timing rule (every instruction ≥ 3 cycles).</span></div>
-            <div data-i="pc" hidden><b>Program counter</b> — <span lang="sk">16-bitová adresa aktuálnej inštrukcie. Posunie sa o 1, alebo pri skoku (JMP so 6 podmienkami) načíta cieľovú adresu z registra.</span><span lang="en">16-bit address of the current instruction. It steps by one, or on a jump (JMP with 6 conditions) loads the target address from a register.</span></div>
-            <div data-i="cu" hidden><b>Control unit</b> — <span lang="sk">konečný automat FETCH → DECODE → vykonanie. Dekóduje 16-bitovú inštrukciu a ukladá flagy Z, C, N po každej ALU operácii.</span><span lang="en">a finite state machine FETCH → DECODE → execute. Decodes the 16-bit instruction and stores the Z, C, N flags after every ALU operation.</span></div>
-            <div data-i="rf" hidden><b>Register file</b> — <span lang="sk">16 registrov po 16 bitoch. Číta celé slovo, zapisuje po bajtoch (MVI/MVIB) alebo celé slovo (MOV, ALU). R1 ide drôtom priamo do ALU.</span><span lang="en">16 registers of 16 bits. Reads a whole word, writes a single byte (MVI/MVIB) or the whole word (MOV, ALU). R1 is wired straight into the ALU.</span></div>
-            <div data-i="ram" hidden><b>Data RAM</b> — <span lang="sk">4096 slov po 16 bitoch v blokovej pamäti FPGA. Pristupujú k nej iba LOAD a STORE (load/store architektúra ako pri RISC); adresa je v registri.</span><span lang="en">4096 words of 16 bits in FPGA block RAM. Only LOAD and STORE access it (a load/store architecture, as in RISC); the address comes from a register.</span></div>
-            <div data-i="alu" hidden><b>ALU</b> — <span lang="sk">kombinačná 16-bitová jednotka: ADD, SUB, INC, DEC, AND, OR, XOR, NOT, SHL, SHR, ROL, CMP, PASS, CLR. Kód operácie berie z R1 – ako syscall.</span><span lang="en">a combinational 16-bit unit: ADD, SUB, INC, DEC, AND, OR, XOR, NOT, SHL, SHR, ROL, CMP, PASS, CLR. It takes the operation code from R1 – like a syscall.</span></div>
-          </div>
-        </div>
-
-        <!-- ALU ako syscall -->
-        <div class="feature-grid">
-          <div>
-            <h4 class="mini"><span lang="sk">ALU ako syscall</span><span lang="en">The ALU as a syscall</span></h4>
-            <p lang="sk">
-              Kód operácie sa uloží do registra <code>R1</code> a jedna inštrukcia <code>ALU</code> s tromi registrami ju vykoná.
-              Operácia sa tak dá zvoliť aj počas behu programu a v opcode ostáva miesto pre ďalšie inštrukcie.
-            </p>
-            <p lang="en">
-              The operation code is stored in register <code>R1</code> and a single three-register <code>ALU</code> instruction executes it,
-              so the operation can be chosen at run time and opcode space stays free for other instructions.
-            </p>
-
-            <div class="enc">
-              <div class="enc-row">
-                <span class="f op">0111</span><span class="f ra">aaaa</span><span class="f rb">bbbb</span><span class="f rd">dddd</span>
-              </div>
-              <div class="enc-row lbl">
-                <span>opcode</span><span>Ra</span><span>Rb</span><span>Rd</span>
-              </div>
-              <div class="enc-bits"><span>15</span><span>12</span><span>11</span><span>8</span><span>7</span><span>4</span><span>3</span><span>0</span></div>
-            </div>
-          </div>
-
-          <div class="hero-terminal run">
-            <div class="term-bar">
-              <span></span><span></span><span></span>
-              <span class="path">example.asm</span>
-            </div>
-            <pre><span class="l">MVI  R1, ADD      <span class="c">; 0x1100</span></span>
-<span class="l">MVI  R2, 59       <span class="c">; 0x123B</span></span>
-<span class="l">MVI  R3, 49       <span class="c">; 0x1331</span></span>
-<span class="l">ALU  R2, R3, R4   <span class="c">; 0x7234</span></span>
-<span class="l"><span class="green">›</span> R4 = <span class="green">108</span>  <span class="c">✓ 4 cycles</span></span></pre>
-          </div>
-        </div>
-
-        <!-- roadmap -->
-        <div class="road">
-          <div class="road-head">
-            <h4 class="mini">roadmap</h4>
-            <span class="mono mute">10 / 12</span>
-          </div>
-          <div class="bar"><span style="width: 83%"></span></div>
-          <ol class="steps">
-            <li class="ok">ISA</li>
-            <li class="ok">ALU</li>
-            <li class="ok">register file</li>
-            <li class="ok">16-bit datapath</li>
-            <li class="ok"><span lang="sk">ALU inštrukcia</span><span lang="en">ALU instruction</span></li>
-            <li class="ok">JMP + <span lang="sk">podmienky</span><span lang="en">conditions</span></li>
-            <li class="ok">LOAD / STORE</li>
-            <li class="ok">I/O</li>
-            <li class="ok">FPGA</li>
-            <li class="ok">UART</li>
-            <li class="todo">assembler</li>
-            <li class="todo">PCB</li>
-          </ol>
-        </div>
-
-        <!-- schémy -->
-        <div class="schem">
-          <h4 class="mini"><span lang="sk">Schémy z Yosys</span><span lang="en">Yosys schematics</span></h4>
-          <div class="schem-grid">
-            <a href="/mnpk01-soc/assets/schematics/system_top.svg" class="sv-open" data-src="/mnpk01-soc/assets/schematics/system_top.svg">
-              <img src="/mnpk01-soc/assets/schematics/system_top.svg" alt="system_top schematic" loading="lazy" />
-              <span>system_top</span>
-            </a>
-            <a href="/mnpk01-soc/assets/schematics/programcounter.svg" class="sv-open" data-src="/mnpk01-soc/assets/schematics/programcounter.svg">
-              <img src="/mnpk01-soc/assets/schematics/programcounter.svg" alt="program counter schematic" loading="lazy" />
-              <span>program counter</span>
-            </a>
-            <a href="/mnpk01-soc/assets/schematics/alu.svg" class="sv-open" data-src="/mnpk01-soc/assets/schematics/alu.svg">
-              <img src="/mnpk01-soc/assets/schematics/alu.svg" alt="ALU schematic" loading="lazy" />
-              <span>ALU</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="tags"><span>SystemVerilog</span><span>Verilator</span><span>C++ Testbench</span><span>Yosys</span><span>ISA Design</span><span>FPGA</span><span>PCB</span></div>
-
-        <div class="cta">
-          <a class="btn" lang="sk" href="/mnpk01-soc/sk/">dokumentácia →</a>
-          <a class="btn" lang="en" href="/mnpk01-soc/">documentation →</a>
-          <a class="btn ghost" href="https://github.com/krivanikm/mnpk01-soc" target="_blank" rel="noopener">
-            <span lang="sk">zdrojový kód →</span><span lang="en">source_code →</span>
-          </a>
-        </div>
+<section id="projects" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow mono">// other projects</p>
+    <h2>Projects</h2>
+    <div class="grid three">
+      <article class="card accent-purple">
+        <h3>GRIOP CanSat 2026/27</h3>
+        <p class="tag mono">in progress</p>
+        <p>Student team in the ESERO/SAV CanSat Slovakia competition; the national final is expected in May 2027. I handle hardware, software and communication.</p>
+        <p class="small">Planned stack: Raspberry Pi Pico 2 flight computer, BMP390 and BME280, BNO055 IMU, u-blox M10 GPS, SX1262 LoRa telemetry, microSD, a Pi Zero 2 W with Camera Module 3 to pick a landing site, and a Meshtastic node after landing.</p>
       </article>
-
-      <article class="feature reveal">
-        <div class="feature-head">
-          <h3>baremetal.nvim <span class="mute">/ <span lang="sk">Neovim pre low-level a HDL</span><span lang="en">Neovim for low-level and HDL work</span></span></h3>
-          <span class="badge"><span class="pulse"></span>released · open_source</span>
-        </div>
-
-        <p class="lede wide" lang="sk">
-          Kompletný Neovim config, v ktorom vyvíjam aj MNPK-01. Zameraný na C, C++, Assembly, Rust, SystemVerilog a VHDL:
-          jazykové servery, debugger, CMake, Verilator lint a spúšťanie testbenchov jednou skratkou.
-          Inštalátor sa opýta, ktoré jazyky chceš, a nastaví len to, čo potrebuješ.
-        </p>
-        <p class="lede wide" lang="en">
-          A batteries-included Neovim config – the one I build MNPK-01 in. Focused on C, C++, Assembly, Rust, SystemVerilog and VHDL:
-          language servers, a debugger, CMake, Verilator lint and running testbenches with a single keymap.
-          The installer asks which languages you want and sets up only what you need.
-        </p>
-
-        <div class="stats">
-          <div><b>9</b><span lang="sk">jazykových skupín</span><span lang="en">language groups</span></div>
-          <div><b>14</b><span lang="sk">LSP serverov</span><span lang="en">LSP servers</span></div>
-          <div><b>~50</b><span lang="sk">pluginov</span><span lang="en">plugins</span></div>
-          <div><b>0.11<small>+</small></b><span lang="sk">Neovim</span><span lang="en">Neovim</span></div>
-          <div><b>5</b><span lang="sk">správcov balíkov</span><span lang="en">package managers</span></div>
-          <div><b>~15<small>min</small></b><span lang="sk">interaktívny tutor</span><span lang="en">interactive tutor</span></div>
-        </div>
-
-        <div class="feature-grid">
-          <div>
-            <h4 class="mini"><span lang="sk">Inštalácia jedným príkazom</span><span lang="en">One-command install</span></h4>
-            <p lang="sk">
-              Skript zistí správcu balíkov (pacman, apt, dnf, zypper, brew), zálohuje pôvodný config a cez Mason
-              doinštaluje jazykové servery, formattery a debuggery. CI na GitHube pri každom pushi overí, že config
-              naštartuje bez chýb na Neovime 0.11 aj na najnovšej verzii.
-            </p>
-            <p lang="en">
-              The script detects the package manager (pacman, apt, dnf, zypper, brew), backs up the existing config and
-              installs language servers, formatters and debuggers through Mason. CI on GitHub checks on every push that the
-              config starts without errors on Neovim 0.11 and on the latest release.
-            </p>
-            <p lang="sk">
-              <code>&lt;Space&gt;rr</code> skompiluje a spustí aktuálny súbor – C s AddressSanitizerom, Rust cez cargo
-              a Verilog testbench cez Icarus spolu so všetkými modulmi projektu.
-            </p>
-            <p lang="en">
-              <code>&lt;Space&gt;rr</code> compiles and runs the current file – C with AddressSanitizer, Rust through cargo
-              and a Verilog testbench through Icarus together with every module of the project.
-            </p>
-          </div>
-
-          <div class="hero-terminal run">
-            <div class="term-bar">
-              <span></span><span></span><span></span>
-              <span class="path">install.sh</span>
-            </div>
-            <pre><span class="l"><span class="green">$</span> curl -fsSL …/install.sh | bash</span>
-<span class="l"><span class="c">Which languages do you want?</span></span>
-<span class="l">  <span class="green">[x]</span> 1) C / C++ / CUDA + CMake</span>
-<span class="l">  <span class="green">[x]</span> 2) Assembly (GAS / NASM)</span>
-<span class="l">  [ ] 3) Rust</span>
-<span class="l">  <span class="green">[x]</span> 4) SystemVerilog / Verilog</span>
-<span class="l">  [ ] 5) VHDL  <span class="c">…</span></span>
-<span class="l"><span class="green">›</span> Done! Start it with: <span class="green">nvim</span></span></pre>
-          </div>
-        </div>
-
-        <div class="schem shots">
-          <h4 class="mini"><span lang="sk">Screenshoty</span><span lang="en">Screenshots</span></h4>
-          <div class="schem-grid">
-            <a href="assets/baremetal/lsp.png" class="sv-open" data-src="assets/baremetal/lsp.png">
-              <img src="assets/baremetal/lsp.png" alt="C with clangd hover docs in Neovim" loading="lazy" />
-              <span>C · clangd</span>
-            </a>
-            <a href="assets/baremetal/hdl.png" class="sv-open" data-src="assets/baremetal/hdl.png">
-              <img src="assets/baremetal/hdl.png" alt="SystemVerilog with verible and verilator lint" loading="lazy" />
-              <span>SystemVerilog · verible + verilator</span>
-            </a>
-            <a href="assets/baremetal/cpu.png" class="sv-open" data-src="assets/baremetal/cpu.png">
-              <img src="assets/baremetal/cpu.png" alt="MNPK-01 control unit in Neovim" loading="lazy" />
-              <span>MNPK-01 · control unit</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="tags"><span>Lua</span><span>Neovim</span><span>Bash</span><span>LSP</span><span>DAP</span><span>Treesitter</span><span>GitHub Actions</span></div>
-
-        <div class="cta">
-          <a class="btn" lang="sk" href="/baremetal.nvim/sk/">dokumentácia →</a>
-          <a class="btn" lang="en" href="/baremetal.nvim/">documentation →</a>
-          <a class="btn ghost" href="https://github.com/krivanikm/baremetal.nvim" target="_blank" rel="noopener">
-            <span lang="sk">zdrojový kód →</span><span lang="en">source_code →</span>
-          </a>
-        </div>
+      <article class="card accent-amber">
+        <h3>baremetal.nvim</h3>
+        <p class="tag mono">open source</p>
+        <p>A Neovim IDE config for C/C++, assembly, Rust, SystemVerilog and VHDL, with an installer, a built-in tutor, a docs site and CI.</p>
+        <p class="links"><a href="/baremetal.nvim/">Docs</a><a href="https://github.com/krivanikm/baremetal.nvim">GitHub</a></p>
       </article>
+      <article class="card accent-cyan">
+        <h3>8-bit CPU</h3>
+        <p class="tag mono">predecessor of MNPK-01</p>
+        <p>My first CPU, an 8-bit design built and simulated in Logisim Evolution. It is where I learned the fetch, decode and execute loop before moving to HDL.</p>
+        <p class="links"><a href="https://github.com/krivanikm/8-bit-cpu">GitHub</a></p>
+      </article>
+    </div>
+    <figure class="shots">
+      <img src="assets/baremetal/cpu.png" alt="baremetal.nvim editing a CPU design" loading="lazy" width="2342" height="1630">
+      <img src="assets/baremetal/hdl.png" alt="baremetal.nvim with HDL support" loading="lazy" width="2342" height="1630">
+      <img src="assets/baremetal/lsp.png" alt="baremetal.nvim with language server" loading="lazy" width="2342" height="1630">
+    </figure>
+  </div>
+</section>
 
-      <ul class="work reveal">
-        <li>
-          <span class="n">03</span>
-          <div>
-            <h3>8-bit CPU Design From Scratch</h3>
-            <p lang="sk">Môj prvý komplexný návrh procesorovej architektúry v simulátore Logisim Evolution. Cieľom bolo pochopiť logiku počítačov od základných hradiel až po inštrukčný cyklus. Obsahuje funkčný 8-bitový register file, program counter a inštrukčný dekodér. Inšpirované prácou Bena Eatera a knihou Code od Charlesa Petzolda.</p>
-            <p lang="en">My first complete CPU architecture design, built in the Logisim Evolution simulator. The goal was to understand how computers work from basic gates up to the instruction cycle. It includes a working 8-bit register file, program counter and instruction decoder. Inspired by Ben Eater's work and the book Code by Charles Petzold.</p>
-            <div class="tags"><span>Logisim-Evolution</span><span>Digital-Logic</span><span>ALU</span><span>CPU-Architecture</span></div>
-          </div>
-          <span class="year">archived</span>
-        </li>
-      </ul>
-    </section>
+<section id="work" class="section">
+  <div class="wrap">
+    <p class="eyebrow mono">// experience</p>
+    <h2>Work &amp; homelab</h2>
+    <div class="grid two">
+      <article class="card">
+        <h3>IT Technician, RDS Group s.r.o.</h3>
+        <p class="tag mono">Jul 2026 – present · part-time · internship May 2026</p>
+        <ul>
+          <li>Servers and Proxmox virtualization</li>
+          <li>Deploying and servicing PCs and Surface tablets: hardware maintenance, Windows 11 installs, PowerShell automation over SSH, winget</li>
+          <li>GLPI asset inventory</li>
+          <li>Multi-boot USB deployment toolkit</li>
+        </ul>
+        <p class="small">Earlier: freelance on-call infrastructure help (Linux servers, Docker deployments), Sep–Dec 2025.</p>
+      </article>
+      <article class="card">
+        <h3>Homelab &amp; electronics</h3>
+        <ul>
+          <li>Proxmox VE host with LXC containers: Samba file server, WireGuard VPN, Minecraft servers</li>
+          <li>Arch Linux on ThinkPads</li>
+          <li>Soldering, including SMD</li>
+          <li>Breadboard prototypes and FPGA boards</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- ============ TECH STACK ============ -->
-    <section id="tech-stack" class="section">
-      <div class="kicker reveal">
-        <span>§ 02 — hardware_software_stack</span>
-        <span class="line"></span>
-        <span>supported_technologies</span>
-      </div>
-      <h2 class="reveal"><span lang="sk">Technológie</span><span lang="en">Firmware &amp; Systems Tech Stack</span></h2>
+<section id="skills" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow mono">// toolbox</p>
+    <h2>Skills &amp; interests</h2>
+    <ul class="chips">
+      <li class="c-green">SystemVerilog</li><li class="c-green">FPGA</li><li class="c-green">Computer architecture</li><li class="c-green">Verilator</li><li class="c-green">Yosys / nextpnr</li><li class="c-green">KiCad</li>
+      <li class="c-blue">C / C++</li><li class="c-blue">Python</li><li class="c-blue">PowerShell</li><li class="c-blue">Git</li>
+      <li class="c-purple">Linux</li><li class="c-purple">Proxmox</li><li class="c-purple">Docker</li><li class="c-purple">Networking</li>
+    </ul>
+    <p class="lead small-lead">Interested in computer architecture, digital and IC design, and embedded systems.</p>
+  </div>
+</section>
 
-      <div class="cards">
-        <div class="tech-card reveal">
-          <div class="svc-cmd">$ ./low-level-software</div>
-          <h3>Software &amp; Systems</h3>
-          <p lang="sk">Vývoj vysoko optimalizovaného softvéru, systémových nástrojov a testbenchov s priamym prístupom k pamäti.</p>
-          <p lang="en">Building highly optimised software, system tools and testbenches with direct memory access.</p>
-          <ul>
-            <li>C / C++</li>
-            <li>Rust</li>
-            <li>Assembly (ASM)</li>
-            <li>POSIX / Linux APIs</li>
-          </ul>
-        </div>
+<section id="contact" class="section">
+  <div class="wrap">
+    <p class="eyebrow mono">// contact</p>
+    <h2>Get in touch</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://linkedin.com/in/krivanikm">LinkedIn</a>
+      <a class="btn" href="https://github.com/krivanikm">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
 
-        <div class="tech-card reveal">
-          <div class="svc-cmd">$ ./hardware-description</div>
-          <h3>Hardware &amp; RTL Design</h3>
-          <p lang="sk">Modelovanie, syntéza a verifikácia digitálnych štruktúr, architektúr procesorov a simulácia obvodov.</p>
-          <p lang="en">Modelling, synthesis and verification of digital structures and CPU architectures, and circuit simulation.</p>
-          <ul>
-            <li>Verilog</li>
-            <li>SystemVerilog</li>
-            <li>Verilator</li>
-            <li>Yosys</li>
-            <li>Logisim Evolution</li>
-          </ul>
-        </div>
-
-        <div class="tech-card reveal">
-          <div class="svc-cmd">$ ./infrastructure-management</div>
-          <h3>Infrastructure &amp; DevOps</h3>
-          <p lang="sk">Správa domácich alebo produkčných labov, virtualizácia prostredia a kontajnerizácia služieb.</p>
-          <p lang="en">Running home and production labs, virtualisation and containerised services.</p>
-          <ul>
-            <li>Linux (Debian / Arch)</li>
-            <li>Proxmox VE</li>
-            <li>Hyper-V</li>
-            <li>Docker Containers</li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="inspirations reveal">
-        <strong lang="sk">Fokus:</strong><strong lang="en">Focus:</strong>
-        Server Technologies · Kernel Optimization · Embedded Systems · RTL Verification · Bare-metal
-      </p>
-    </section>
-
-    <!-- ============ KONTAKT ============ -->
-    <section id="kontakt" class="section contact">
-      <div class="kicker reveal">
-        <span>§ 03 — network_connection</span>
-        <span class="line"></span>
-        <span>external_endpoints</span>
-      </div>
-      <div class="contact-box reveal">
-        <h2><span lang="sk">Ozvi sa / pozri môj kód</span><span lang="en">Get in touch / Check my code</span></h2>
-        <p class="lede" lang="sk">
-          Ak ťa zaujímajú moje projekty, chceš vidieť zdrojové kódy alebo ma kontaktovať, môžeš ma nájsť na nasledujúcich platformách.
-        </p>
-        <p class="lede" lang="en">
-          If you are interested in my projects, want to see the source code or get in touch, you can find me here.
-        </p>
-        <div class="cta">
-          <a class="btn" href="https://github.com/krivanikm" target="_blank" rel="noopener">github_profile →</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/mat%C3%BA%C5%A1-kriv%C3%A1nik-5a6368341/" target="_blank" rel="noopener">linkedin_profile →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div>© 2026 Matúš Krivánik — Systems &amp; Hardware Developer</div>
-    <div class="mute">v1.6.0-release</div>
-  </footer>
-
-  <script src="js/schem.js?v=1.6"></script>
-  <script>
-    // schéma cez celú obrazovku so zoomom
-    (function () {
-      var modal = null;
-      function close() {
-        if (!modal) return;
-        modal.remove();
-        modal = null;
-        document.body.style.overflow = "";
-      }
-      document.querySelectorAll(".sv-open").forEach(function (a) {
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          close();
-          modal = document.createElement("div");
-          modal.className = "sv-modal";
-          modal.innerHTML = '<div class="sv" data-src="' + a.getAttribute("data-src") + '"></div>' +
-            '<button type="button" class="sv-close" aria-label="Close">✕</button>' +
-            '<div class="sv-help"><span lang="sk">ťahaj = posun · koliesko / + − = zoom · Esc = zavrieť</span><span lang="en">drag = move · wheel / + − = zoom · Esc = close</span></div>';
-          document.body.appendChild(modal);
-          document.body.style.overflow = "hidden";
-          var box = modal.querySelector(".sv");
-          box.classList.add("sv-max");
-          window.SchemViewer(box);
-          modal.querySelector(".sv-close").addEventListener("click", close);
-        });
-      });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-    })();
-  </script>
-  <script>
-    // prepínač jazyka
-    document.querySelectorAll(".lang-switch button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var lang = b.getAttribute("data-set");
-        document.documentElement.setAttribute("data-lang", lang);
-        document.documentElement.lang = lang;
-        try { localStorage.setItem("lang", lang); } catch (e) {}
-      });
-    });
-
-    // objavenie sekcií pri scrollovaní
-    (function () {
-      var els = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window)) {
-        els.forEach(function (e) { e.classList.add("in"); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.12 });
-      els.forEach(function (e) { io.observe(e); });
-    })();
-
-    // zvýraznenie aktuálnej sekcie v navigácii
-    (function () {
-      var links = document.querySelectorAll(".nav nav a");
-      var secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
-      function onScroll() {
-        var y = window.scrollY + 120, cur = 0;
-        secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
-        links.forEach(function (a, i) { a.classList.toggle("active", i === cur); });
-      }
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    })();
-
-    // interaktívna architektúra
-    (function () {
-      var info = document.querySelectorAll(".arch-info [data-i]");
-      function show(k) {
-        info.forEach(function (d) { d.hidden = d.getAttribute("data-i") !== k; });
-        document.querySelectorAll(".blk").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === k); });
-      }
-      document.querySelectorAll(".blk").forEach(function (b) {
-        var k = b.getAttribute("data-k");
-        b.addEventListener("mouseenter", function () { show(k); });
-        b.addEventListener("focus", function () { show(k); });
-        b.addEventListener("click", function () { show(k); });
-      });
-    })();
-  </script>
-
+<footer class="foot mono">
+  <div class="wrap">© 2026 Matúš Krivánik · Námestovo, Slovakia</div>
+</footer>
+<script src="js/main.js" defer></script>
 </body>
 </html>
